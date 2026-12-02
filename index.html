@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080f1b" />
+    <meta
+      name="description"
+      content="Defend six cities. Trigger chain reactions. Survive the night. A free browser arcade game."
+    />
+    <title>Skyshield — Hold the horizon</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2368e5d7' d='M32 4 58 16v18L32 60 6 34V16z'/%3E%3Cpath fill='%23080f1b' d='m32 14 13 30-13-7-13 7z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Skyshield home"
+          ><span class="brand-icon">⌁</span> SKYSHIELD<span class="version">
+            / 01</span
+          ></a
+        >
+        <div class="header-right">
+          <span class="status"><i></i> DEFENSE NETWORK ONLINE</span
+          ><button id="sound" class="icon-button" aria-pressed="false">
+            SOUND OFF</button
+          ><button id="pause" class="icon-button">PAUSE <kbd>␣</kbd></button>
+        </div>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">TACTICAL ARCADE / MISSILE DEFENSE</p>
+          <h1>Hold the horizon<span>.</span></h1>
+        </div>
+        <p class="intro-copy">
+          Six cities. Three batteries.<br />One last line of defense.
+        </p>
+      </section>
+      <section class="metrics" aria-label="Game statistics">
+        <div><span>YOUR SCORE</span><strong id="score">000000</strong></div>
+        <div><span>INCOMING WAVE</span><strong id="wave">01</strong></div>
+        <div>
+          <span>CITIES ONLINE</span
+          ><strong><b id="cities">6</b><small> / 6</small></strong>
+        </div>
+        <div><span>PERSONAL BEST</span><strong id="best">000000</strong></div>
+      </section>
+      <section class="arena" aria-label="Missile defense playfield">
+        <canvas
+          id="game"
+          width="1200"
+          height="640"
+          tabindex="0"
+          aria-label="Skyshield playfield. Aim and click or tap to fire. A, S, D select a battery. Space pauses. Protect your six cities."
+        ></canvas>
+        <div class="arena-tag">
+          <i></i> SECTOR 07 <span> / </span> NORTHERN PERIMETER
+        </div>
+        <div class="arena-bottom">
+          INTERCEPT ABOVE THE CITY LINE <span>ALT. 000—640</span>
+        </div>
+        <div id="overlay" class="overlay">
+          <div class="modal">
+            <p id="overlay-label" class="eyebrow">THE NIGHT WATCH BEGINS</p>
+            <h2 id="overlay-title">The sky is falling.<br />Make it stop.</h2>
+            <p id="overlay-copy">
+              Fire ahead of incoming missiles. Your explosions trigger chain
+              reactions. Protect the cities for as long as you can.
+            </p>
+            <button id="start" class="primary">
+              DEPLOY DEFENSE <span>↗</span>
+            </button>
+            <p class="modal-note" id="overlay-note">
+              CLICK / TAP TO FIRE · A / S / D TO SELECT
+            </p>
+          </div>
+        </div>
+        <div
+          id="announcement"
+          class="announcement"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
+      <section class="battery-panel" aria-label="Missile batteries">
+        <button class="battery" data-battery="0" aria-pressed="false">
+          <span class="battery-top"
+            ><span><kbd>A</kbd> WEST BATTERY</span><i>READY</i></span
+          ><span class="ammo-track"><span></span></span
+          ><span class="battery-meta"
+            ><span>INTERCEPTORS</span><b>18 / 18</b></span
+          >
+        </button>
+        <button class="battery selected" data-battery="1" aria-pressed="true">
+          <span class="battery-top"
+            ><span><kbd>S</kbd> CENTRAL BATTERY</span><i>READY</i></span
+          ><span class="ammo-track"><span></span></span
+          ><span class="battery-meta"
+            ><span>INTERCEPTORS</span><b>18 / 18</b></span
+          >
+        </button>
+        <button class="battery" data-battery="2" aria-pressed="false">
+          <span class="battery-top"
+            ><span><kbd>D</kbd> EAST BATTERY</span><i>READY</i></span
+          ><span class="ammo-track"><span></span></span
+          ><span class="battery-meta"
+            ><span>INTERCEPTORS</span><b>18 / 18</b></span
+          >
+        </button>
+      </section>
+      <footer>
+        <p>
+          <span class="dot"></span> Aim ahead. Let the chain reactions work.
+        </p>
+        <div>
+          <button id="restart">RESTART <kbd>R</kbd></button
+          ><span>BUILT BY GR8TGOOSE</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

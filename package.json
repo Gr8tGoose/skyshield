@@ -1,0 +1,11 @@
+{
+  "name": "skyshield",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An arcade missile-defense game built with Canvas and vanilla JavaScript.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 4382 --bind 127.0.0.1"
+  }
+}
