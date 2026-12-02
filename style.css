@@ -250,6 +250,9 @@ canvas {
 .overlay.hidden {
   display: none;
 }
+.overlay:not(.hidden) ~ .announcement {
+  visibility: hidden;
+}
 .modal {
   max-width: 450px;
 }
